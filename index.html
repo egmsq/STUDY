@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1423">
+  <meta name="description" content="7oda study - مساحة مذاكرتك وإنجازك اليومية">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>7oda study</title>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">7</div>
+      <div>
+        <h1>7oda <span>study</span></h1>
+        <small>YOUR FUTURE STARTS NOW</small>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn">☀</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+        <h2>مشوار الألف ميل<br><span>بيبدأ بخطوة.</span></h2>
+        <p id="todayDate">كل دقيقة بتقربك من هدفك.</p>
+        <div class="hero-stats">
+          <div><strong id="totalHours">0</strong><small>ساعات إنجاز</small></div>
+          <div><strong id="sessions">0</strong><small>جلسات مكتملة</small></div>
+          <div><strong id="streak">0</strong><small>إنجازات اليوم</small></div>
+        </div>
+      </div>
+      <div class="hero-decoration">7</div>
+    </section>
+
+    <section class="quote-card">
+      <span>✦ رسالة اليوم</span>
+      <p id="quote">النجاح نتيجة تعبك كل يوم.</p>
+      <button id="newQuote">رسالة جديدة ↻</button>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STUDY CONTROL</span>
+          <h2>مركز المذاكرة</h2>
+        </div>
+        <span class="live-dot">● LIVE</span>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card active" data-panel="lecture">
+          <span class="menu-icon">📚</span>
+          <strong>ذاكر المحاضرة</strong>
+          <small>حدد وقتك وابدأ</small>
+        </button>
+        <button class="menu-card" data-panel="study">
+          <span class="menu-icon">🎯</span>
+          <strong>مذاكرة حرة</strong>
+          <small>وقت مفتوح أو محدد</small>
+        </button>
+        <button class="menu-card" data-panel="homework">
+          <span class="menu-icon">✍️</span>
+          <strong>حل الواجب</strong>
+          <small>ابدأ تحدي الإنجاز</small>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label>اختر المادة</label>
+          <select id="subject">
+            <option value="">اختر المادة</option>
+            <option>عربي</option>
+            <option>إنجليزي</option>
+            <option>كيمياء</option>
+            <option>فيزياء</option>
+            <option>أحياء</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>اسم المحاضرة أو المهمة</label>
+          <input id="taskName" placeholder="مثلاً: الاتزان الكيميائي..." maxlength="70">
+        </div>
+
+        <div class="field">
+          <label>مدة المذاكرة</label>
+          <select id="duration">
+            <option value="0">وقت مفتوح ∞</option>
+            <option value="15">15 دقيقة</option>
+            <option value="25">25 دقيقة</option>
+            <option value="30">30 دقيقة</option>
+            <option value="45">45 دقيقة</option>
+            <option value="60">ساعة</option>
+            <option value="90">ساعة ونصف</option>
+            <option value="120">ساعتان</option>
+            <option value="custom">تحديد وقت بنفسي</option>
+          </select>
+        </div>
+
+        <div class="custom-time hidden" id="customTime">
+          <div class="field">
+            <label>الساعات</label>
+            <input type="number" id="hours" min="0" max="23" value="0">
+          </div>
+          <div class="field">
+            <label>الدقائق</label>
+            <input type="number" id="minutes" min="0" max="59" value="30">
+          </div>
+        </div>
+
+        <div class="timer-card">
+          <div class="timer-label" id="timerLabel">READY TO FOCUS</div>
+          <div class="timer-display" id="timerDisplay">00:00:00</div>
+          <div class="timer-status" id="timerStatus">مستعد للتحدي؟</div>
+
+          <div class="timer-track">
+            <div id="timerProgress"></div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="start-btn" id="startBtn">ابدأ التحدي ←</button>
+            <button class="stop-open-btn hidden" id="stopOpenBtn">
+              إنهاء الجلسة ✓
+            </button>
+          </div>
+
+          <p class="warning">⚠️ التايمر مش هيقف.. بطل مرقعة!</p>
+          <p class="timer-note">المؤقت المحدد لا يمكن إيقافه. المؤقت المفتوح يمكن إنهاؤه يدوياً.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FOCUS ATMOSPHERE</span>
+          <h2>أجواء التركيز</h2>
+        </div>
+        <span>♫</span>
+      </div>
+      <p class="muted">اختار الصوت اللي يساعدك تركز.</p>
+
+      <div class="sound-grid">
+        <button class="sound-card" data-sound="rain"><span>🌧️</span> المطر</button>
+        <button class="sound-card" data-sound="wind"><span>🍃</span> الرياح</button>
+        <button class="sound-card" data-sound="birds"><span>🐦</span> العصافير</button>
+        <button class="sound-card" data-sound="quiet"><span>🌙</span> هدوء</button>
+        <button class="sound-card exam" data-sound="exam"><span>🏫</span> صوت لجنة الامتحانات</button>
+      </div>
+
+      <div class="sound-control">
+        <label for="volume">مستوى الصوت</label>
+        <input type="range" id="volume" min="0" max="100" value="35">
+        <button id="soundToggle" class="small-btn">تشغيل الصوت</button>
+      </div>
+      <p class="muted sound-note">الأصوات محاكاة إلكترونية وليست تسجيلات حقيقية.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DAILY WORSHIP</span>
+          <h2>صلواتك أولاً 🤍</h2>
+        </div>
+      </div>
+      <p class="muted">اجعل صلاتك جزءاً ثابتاً من يومك.</p>
+
+      <div class="prayer-grid">
+        <label><input type="checkbox" data-prayer="الفجر"><span>🌅 الفجر</span></label>
+        <label><input type="checkbox" data-prayer="الظهر"><span>☀️ الظهر</span></label>
+        <label><input type="checkbox" data-prayer="العصر"><span>🌤️ العصر</span></label>
+        <label><input type="checkbox" data-prayer="المغرب"><span>🌇 المغرب</span></label>
+        <label><input type="checkbox" data-prayer="العشاء"><span>🌙 العشاء</span></label>
+      </div>
+
+      <div class="prayer-progress">
+        <div class="progress-heading">
+          <span>إنجاز صلوات اليوم</span>
+          <strong id="prayerCount">0 / 5</strong>
+        </div>
+        <div class="timer-track"><div id="prayerProgress"></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DIGITAL TASBEEH</span>
+          <h2>السبحة الإلكترونية</h2>
+        </div>
+        <span>📿</span>
+      </div>
+
+      <div class="tasbeeh-card">
+        <div class="tasbeeh-tabs">
+          <button class="tasbeeh-tab active" data-dhikr="salawat">الصلاة على النبي ﷺ</button>
+          <button class="tasbeeh-tab" data-dhikr="istighfar">الاستغفار</button>
+        </div>
+
+        <p class="dhikr-text" id="dhikrText">اللهم صل وسلم على نبينا محمد</p>
+        <div class="tasbeeh-number" id="tasbeehNumber">0</div>
+        <p class="muted">عدد التسبيحات</p>
+
+        <button class="tasbeeh-btn" id="tasbeehBtn">سَبِّحْ +1</button>
+        <button class="reset-btn" id="resetTasbeeh">إعادة العداد</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR SMART ASSISTANT</span>
+          <h2>7Hoda AI <span class="ai-badge">AI</span></h2>
+        </div>
+        <span>🤖</span>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-message">
+          <div class="ai-avatar">7</div>
+          <div>
+            <strong>7Hoda AI</strong>
+            <p id="aiReply">أهلاً بك! أنا مساعدك الدراسي. محتاج إيه؟</p>
+          </div>
+        </div>
+
+        <div class="ai-quick">
+          <button data-ai="motivate">حفزني 💪</button>
+          <button data-ai="plan">نظم مذاكرتي 📅</button>
+          <button data-ai="tip">نصيحة للتركيز 🧠</button>
+        </div>
+
+        <div class="ai-input">
+          <input id="aiInput" placeholder="اكتب سؤالك هنا...">
+          <button id="aiSend">➤</button>
+        </div>
+        <small class="muted">مساعد محلي ذكي بإجابات مدمجة.</small>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR JOURNEY</span>
+          <h2>سجل إنجازاتك</h2>
+        </div>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="muted empty-history">إنجازك الأول لسه مستنيك!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">7oda study</div>
+    <p>صُمم ليكون طريقك نحو التفوق.</p>
+    <div class="developer">Developed By: <span>7hoda</span></div>
+    <small>ALL RIGHTS RESERVED © 2026</small>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="warningModal">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <h2>قبل ما تبدأ!</h2>
+    <p>التايمر مش هيقف.. بطل مرقعة!</p>
+    <p class="modal-sub">
+      بمجرد الضغط على تأكيد سيبدأ التايمر.
+      المؤقت المحدد لا يمكن إيقافه أو إيقافه مؤقتاً.
+      أما الوقت المفتوح فيمكن إنهاؤه يدوياً.
+    </p>
+    <button id="confirmStart" class="start-btn">أنا قد التحدي، ابدأ!</button>
+    <button id="cancelStart" class="cancel-btn">لسه مش جاهز</button>
+  </div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<script src="script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
